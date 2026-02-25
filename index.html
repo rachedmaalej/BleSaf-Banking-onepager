@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>BleSaf · One-Pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:         #E9041E;
+  --red-faint:   #FFF0F0;
+  --black:       #111111;
+  --gray-900:    #333333;
+  --gray-600:    #666666;
+  --gray-400:    #999999;
+  --gray-200:    #e8e8e4;
+  --gray-50:     #fafaf8;
+  --white:       #ffffff;
+
+  --font:        'Plus Jakarta Sans', sans-serif;
+  --mono:        'Space Mono', monospace;
+
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+
+  --border:      1px solid var(--gray-200);
+
+  /* Mobile-first spacing scale */
+  --space-xs:    8px;
+  --space-sm:    16px;
+  --space-md:    24px;
+  --space-lg:    28px;
+  --space-xl:    40px;
+}
+
+/* Mobile-first: base styles target ~375px, scale up */
+html {
+  font-size: 15px;          /* slightly tighter on small screens */
+}
+@media (min-width: 390px) {
+  html { font-size: 16px; }
+}
+
+body {
+  font-family: var(--font);
+  background: var(--gray-50);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;  /* prevent iOS font scaling */
+  width: 100%;
+  min-height: 100vh;
+  /* Constrain on large screens so it stays a mobile document */
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 0 0 1px var(--gray-200);
+}
+
+/* ─── Utilities ─────────────────────────────────────────────── */
+.overline {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+}
+
+.divider {
+  height: 1px;
+  background: var(--gray-200);
+  margin: 0 24px;
+}
+
+/* ─── HERO ──────────────────────────────────────────────────── */
+.hero {
+  background: var(--white);
+  padding: 48px var(--space-md) 28px;
+  border-bottom: var(--border);
+}
+@media (min-width: 390px) {
+  .hero { padding-top: 52px; padding-bottom: 32px; }
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: clamp(19px, 5.5vw, 22px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  line-height: 1;
+}
+.logo span { color: var(--red); }
+
+/* UIB logo container — tight, vertically centred */
+.uib-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.headline {
+  font-size: clamp(28px, 8.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--black);
+  margin-bottom: 14px;
+}
+.headline .accent { color: var(--red); }
+
+.lead {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--gray-600);
+  line-height: 1.65;
+}
+
+/* ─── SECTION WRAPPER ───────────────────────────────────────── */
+.section {
+  padding: var(--space-lg) var(--space-md) 0;
+}
+
+/* ─── PROBLEM COPY ──────────────────────────────────────────── */
+.problem-body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--gray-600);
+  margin-top: 14px;
+}
+
+/* ─── STATS ─────────────────────────────────────────────────── */
+.stats {
+  margin-top: 20px;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  gap: 18px;
+  border-bottom: var(--border);
+  background: var(--white);
+}
+.stat-row:nth-child(even) { background: var(--gray-50); }
+.stat-row:last-child { border-bottom: none; }
+
+.stat-num {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  min-width: 76px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.stat-desc {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-600);
+  line-height: 1.45;
+}
+
+/* ─── PARCOURS CLIENT TIMELINE (Blanc-adapted) ──────────────── */
+/*
+   Design decisions:
+   – Vertical rule: 1px solid var(--gray-200) — same border language as stat rows
+   – Node dot: 8px, filled red, white ring — crisp, no gradient
+   – Step number: Space Mono, 9px, red — consistent with overlines
+   – Title: 13px, weight 700, black
+   – Description: 12px, weight 400, gray-600
+   – No background fill on items — pure white strip, consistent with stat-row
+   – Connector between last node and nothing fades out
+*/
+
+.timeline-wrap {
+  margin-top: 20px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 0;
+  border-bottom: var(--border);
+  position: relative;
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-item:nth-child(even) .tl-content { background: var(--gray-50); }
+
+/* Left gutter — contains the vertical rule and dot */
+.tl-gutter {
+  width: 48px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Vertical rule — top half (above dot) */
+.tl-gutter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: var(--gray-200);
+  height: calc(50% - 5px);
+}
+
+/* Vertical rule — bottom half (below dot) */
+.tl-gutter::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: var(--gray-200);
+  height: calc(50% - 5px);
+}
+
+/* Hide top rule on first item */
+.timeline-item:first-child .tl-gutter::before { display: none; }
+
+/* Hide bottom rule on last item */
+.timeline-item:last-child .tl-gutter::after { display: none; }
+
+/* The dot node */
+.tl-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1px var(--red);
+  z-index: 1;
+}
+
+/* Content area */
+.tl-content {
+  flex: 1;
+  padding: 18px 20px 18px 0;
+  background: var(--white);
+}
+
+.tl-step-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--red);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.tl-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.tl-desc {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+/* ─── GAINS ─────────────────────────────────────────────────── */
+.gains-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gain {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.gain-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.gain-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 2px;
+}
+
+.gain-desc {
+  font-size: 11.5px;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+/* ─── CTA BLOCK ─────────────────────────────────────────────── */
+.cta-block {
+  margin: var(--space-lg) var(--space-md) 0;
+  background: var(--black);
+  border-radius: var(--radius-xl);
+  padding: 26px var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cta-title {
+  font-size: clamp(17px, 5vw, 20px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.cta-desc {
+  font-size: 12.5px;
+  color: #777;
+  line-height: 1.55;
+}
+
+.cta-btn {
+  display: block;           /* full-width on mobile */
+  width: 100%;
+  text-align: center;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 15px var(--space-md);   /* min 48px touch target */
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 420px) {
+  .cta-btn {
+    display: inline-block;
+    width: auto;
+  }
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+.footer {
+  padding: var(--space-md) var(--space-md) 48px;  /* extra bottom for home bar */
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--gray-400);
+  text-align: center;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+.footer strong {
+  color: var(--gray-600);
+  font-weight: 700;
+}
+
+/* ─── STAT SOURCE SUPERSCRIPT ───────────────────────────────── */
+.stat-source {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--gray-400);
+  vertical-align: super;
+  line-height: 0;
+}
+
+/* ─── FOOTNOTES ─────────────────────────────────────────────── */
+.footnotes {
+  margin: var(--space-md) var(--space-md) 0;
+  padding: 16px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+.footnotes-title {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 10px;
+}
+.footnote {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 7px;
+  align-items: flex-start;
+}
+.footnote:last-child { margin-bottom: 0; }
+.fn-num {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--red);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.fn-text {
+  font-size: 9.5px;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+.fn-text em {
+  font-style: normal;
+  color: var(--gray-400);
+}
+
+/* ─── Subtle page load animation ────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero            { animation: fadeUp 0.4s ease both; }
+.divider         { animation: fadeUp 0.4s ease 0.05s both; }
+.section         { animation: fadeUp 0.4s ease 0.1s both; }
+.section + .section  { animation-delay: 0.15s; }
+.section + .section + .section { animation-delay: 0.20s; }
+.section + .section + .section + .section { animation-delay: 0.25s; }
+.cta-block       { animation: fadeUp 0.4s ease 0.30s both; }
+.footer          { animation: fadeUp 0.4s ease 0.35s both; }
+</style>
+</head>
+<body>
+
+  <!-- ── HERO ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="logo-row">
+      <div class="logo">Blé<span>Saf</span></div>
+      <div class="uib-logo">
+        <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAF+As0DASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAgJAwQFBgcCAf/EAE0QAQAABAIBDA4IBQQCAgMAAAABAgMEBQYHCBETFzZVdJKTsbLRCRIUFRghMTU3U1RWc5E4QVFSYXKUoTM0cYHBIiNCYiQyFidDguH/xAAbAQEBAAMBAQEAAAAAAAAAAAAAAQIFBgcEA//EADARAQABAgEHDQADAQAAAAAAAAABAhFRBAUGEhMUoQMWMzRCQ1JxcoGxwdExMkEj/9oADAMBAAIRAxEAPwCZYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARjCEIxjGEIQ8cYxaccWwuEdaOJWcI/Hl6y7KKZq/iG4NLvthW+dly8vWd9sK3zsuXl60vC7OvCW6NLvthW+dly8vWd9sK3zsuXl6y8GzrwlujS77YVvnZcvL1nfbCt87Ll5esvBs68Jbo0u+2Fb52XLy9Z32wrfOy5eXrLwbOvCW6NLvthW+dly8vWd9sK3zsuXl6y8GzrwlujS77YVvnZcvL1nfbCt87Ll5esvBs68Jbo0u+2Fb52XLy9Z32wrfOy5eXrLwbOvCW6NLvthW+dly8vWd9sK3zsuXl6y8GzrwlujS77YVvnZcvL1nfbCt87Ll5esvBs68Jbo0u+2Fb52XLy9Z32wrfOy5eXrLwbOvCW6NLvthW+dly8vWd9sK3zsuXl6y8GzrwlujS77YVvnZcvL1nfbCt87Ll5esvBs68Jbo0u+2Fb52XLy9Z32wrfOy5eXrLwbOvCW6NLvthW+dly8vWd9sK3zsuXl6y8GzrwlujS77YVvnZcvL1nfbCt87Ll5esvBs68Jbo0u+2Fb52XLy9Z32wrfOy5eXrLwbOvCW6NLvthW+dly8vWd9sK3zsuXl6y8GzrwlujS77YVvnZcvL1nfbCt87Ll5esvBs68Jbo0u+2Fb52XLy9Z32wrfOy5eXrLwbOvCW6NahiOH16kKVC+tas8fJLJVljGP9oRbKsZpmP5ABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGpjPme94PU6MUIMQr1++Fz/v1If7s3km/FN/GfM97wep0YoOYh5wufizc7W5w7LvNCoidt7fb42ev6+rxomz1/X1eNFjGud3qxgybPX9fV40TZ6/r6vGixgasYMmz1/X1eNE2ev6+rxosYGrGDJs9f19XjRNnr+vq8aLGBqxgybPX9fV40TZ6/r6vGixgasYMmz1/X1eNE2ev6+rxosYGrGDJs9f19XjRNnr+vq8aLGBqxgybPX9fV40TZ6/r6vGixgasYMmz1/X1eNE2ev6+rxosYGrGDJs9f19XjRNnr+vq8aLGBqxgybPX9fV40TZ6/r6vGixgasYMmz1/X1eNE2ev6+rxosYGrGDJs9f19XjRNnr+vq8aLGBqxgybPX9fV40TZ6/r6vGixgasYMmz1/X1eNE2ev6+rxosYGrGDJs9f19XjRNnr+vq8aLGBqxgybPX9fV40TZ6/r6vGixgasYMmz1/X1eNE2ev6+rxosYGrGDJs9f19XjRNnr+vq8aLGBqxg9D1P1WrNpQsoT1Z5obDU8UY6/2JZIlanz0o2XwanNBLVtc39HPn+PNNMYtltPpj5kAfc5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxnzPe8HqdGKDmIecLn4s3O1ucOy73Qrvvb7YAGud2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A1PnpRsvg1OaCWqJWp89KNl8GpzQS1bTN/Rz5/jzPTHr1Ppj5kAfe5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxnzPe8HqdGKDmIecLn4s3O1ucOy73Qrvvb7YAGud2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A1PnpRsvg1OaCWqJWp89KNl8GpzQS1bTN/Rz5/jzPTHr1Ppj5kAfe5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxnzPe8HqdGKDmIecLn4s3O1ucOy73Qrvvb7YAGud2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A1PnpRsvg1OaCWqJWp89KNl8GpzQS1bTN/Rz5/jzPTHr1Ppj5kAfe5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxnzPe8HqdGKDmIecLn4s3O1ucOy73Qrvvb7YAGud2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A1PnpRsvg1OaCWqJWp89KNl8GpzQS1bTN/Rz5/jzPTHr1Ppj5kAfe5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxnzPe8HqdGKDmIecLn4s3O1ucOy73Qrvvb7YAGud2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A1PnpRsvg1OaCWqJWp89KNl8GpzQS1bTN/Rz5/jzPTHr1Ppj5kAfe5MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxnzPe8HqdGKDmIecLn4s3O1ucOy73Qrvvb7YAGud2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9A1PnpRsvg1OaCWqJWp89KNl8GpzQS1bTN/Rz5/jzPTHr1Ppj5kAfe5MAAHnGknTRkfR/jUuEZjv5re5mpwqQhrQ8kXV/Ck0Tb8zfKAPbx5Rk7VAaOs149QwXB8SmrXdeOtJLrQ8b1cAAAAAAAYry4p2trUuasdaSnLGab+jxu+1TWi2yvKtpc4rNJWpTRlnljCHij8we0jxDwpNE2/M3yg9E0b5/y9n/AAufEsvV5q1vLN2sZow+sHawAB0bSZpTyno82H/5JdzW8K0daSMIeV0nwpNE2/M3ygD28ePYBqjtGeOYvb4Xh+KTVLm4nhJTl1oeOMYvYKc0J6cs8vkmhCMAfoMN7cU7S0q3NWMYU6UkZ5v6QBmHil1qndFVtdVberjE0KlKeMk0NaHijCOtFj8KTRNvzN8oA9vHiHhSaJt+ZvlA8KTRNvzN8oA9vHiHhSaJt+ZvlA8KTRNvzN8oA9vHiHhSaJt+ZvlA8KTRNvzN8oA9vHiENVHomjHzzGH9oOzZa04aN8ejCFrmG2pxj5Nkm1tcHpI1sPv7LEKEteyuaVenNDXlmkm14RbIAAAAAAAAAANTGfM97wep0YoOYh5wufizc6ceM+Z73g9ToxQcxDzhc/Fm52tzh2Xe6Fd97fbAA1zuwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHoGp89KNl8GpzQS1RK1PnpRsvg1OaCWraZv6OfP8eZ6Y9ep9MfMgD73JgAK/eyFel634FT5kaUluyFel634FT5kaVges6kyH/wB3YJ+eboxWfw8isDUmem7BPzzdGKz+HkQAAAAAAcbmnc7f/BmVLZ/3aYtwmZbTmnc7f/BmVLZ/3aYtwmZYHBJ/9j99Gdf40eeKACf/AGP30Z1/jR54kiTICCGfZFf4eEfn/wARQzTM7Ir/AA8I/P8A4ihmsDvGgn0rYDwqTpQWtWX8nQ+HLzKpdBPpWwHhUnSgtasv5Oh8OXmQZnGZr3NYjwafmi5Nxma9zWI8Gn5ogqKzLujxPhlXpxce5DMu6PE+GVenFx6gO05V0f5szPZRvMEwivd0IR7WM8ksYw1/k5jaa0je7d3xJuoHnw9B2mtI3u3d8SbqNprSN7t3fEm6gefD0Haa0je7d3xJuo2mtI3u3d8SbqB58+5KlSSOvJUml/pF3m50Q6QrenGpUy3e9rD7Kc0f8OnYpht/hdzG3xG0rWtWH/CrJGWP7g7po80v56yTf07jCsauJqUutr0Kk2vJND7E7dTlp7wbSfYQsrzY7HHKUNapQmm1oT/9pVabk8r49imWcdtcawa6mtr22nhPTnlj9kdfWj9sPwLC4UdE0E58ttIejnDcfpTQ2eanCS4k+uE8PFHxfjGGu72gAAAAAAAA1MZ8z3vB6nRig5iHnC5+LNzpx4z5nveD1OjFBzEPOFz8Wbna3OHZd7oV33t9sADXO7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeganz0o2XwanNBLVErU+elGy+DU5oJatpm/o58/wAeZ6Y9ep9MfMgD73JgAK/eyFel634FT5kaUluyFel634FT5kaVges6kz03YJ+eboxWfw8isDUmem7BPzzdGKz+HkSQAAAAABxuadzt/wDBmVLZ/wB2mLcJmW05p3O3/wAGZUtn/dpi3CZlgcEn/wBj99Gdf40eeKACf/Y/fRnX+NHniSJMgIIZ9kV/h4R+f/EUM0zOyK/w8I/P/iKGawO8aCfStgPCpOlBa1ZfydD4cvMql0E+lbAeFSdKC1qy/k6Hw5eZJGZxma9zWI8Gn5ouTcZmvc1iPBp+aIKisy7o8T4ZV6cXHuQzLujxPhlXpxcesCf2oAkkn0X1u3pyTf8Akz+WWEfrSW2Ch6mnxYI1dj99F9bhM/Okygx7BQ9TT4sDYKHqafFgyAMewUPU0+LA2Ch6mnxYMgDFPa208vazW9KMPsjJB5fpx0M5W0gZYuKFSwo2+IU5IzW9xTl7WaWb8dby/wB3qr8qa3aTa/k1vGCnrNGD3WX8wXuDXkIQr2lWNOfW+2DjXreq17h26cX7hjJ2vb/6+1+9rvJFgTF7HTmGrTr41l+pUmmp1JoVZJYx/wDXWhCHi+aaaAvY+KdSbSLe1JYR7SFCMI/OVPpAAAAAAAABqYz5nveD1OjFBzEPOFz8WbnTjxrzPe8HqdGKDWI1aUMRuYRqyfxZv+UPta3L+y7zQqY/7e32xD52Wl62nxoGy0vW0+NBrrO7vD6HzstL1tPjQNlpetp8aBYvD6ZLejUuK8lClL21SeOtLD7YsOy0vW0+NBymUqtKOZ8OhCpJH/fl/wCUPtWmLzZhynKRRRNUf5DmZdHWcJpYTQwqeMIw14eXqfu1znHemf8AfqTBsZJI2VD/AEy/w5fq/Bm7ST7kvybTcaMXns6ZZVE/0jihxtc5x3pn/fqNrnOO9M/79SY/aSfcl+R2kn3JfkbhRinPPKvBHFDja5zjvTP+/UbXOcd6Z/36kx+0k+5L8jtJPuS/I3CjE555V4I4ocbXOcd6Z/36ja5zjvTP+/UmP2kn3JfkdpJ9yX5G4UYnPPKvBHFDja5zjvTP+/UbXOcd6Z/36kx+0k+5L8jtJPuS/I3CjE555V4I4ocbXOcd6Z/36ja5zjvTP+/UmP2kn3JfkdpJ9yX5G4UYnPPKvBHFDja5zjvTP+/UbXOcd6Z/36kx+0k+5L8jtJPuS/I3CjE555V4I4ocbXOcd6Z/36ja5zjvTP8Av1Jj9pJ9yX5HaSfcl+RuFGJzzyrwRxQ42uc470z/AL9Rtc5x3pn/AH6kx+0k+5L8jtJPuS/I3CjE555V4I4ocbXOcd6Z/wB+o2uc470z/v1Jj9pJ9yX5HaSfcl+RuFGJzzyrwRxQ42uc470z/v1G1znHemf9+pMftJPuS/I7ST7kvyNwoxOeeVeCOKHG1znHemf9+o2uc470z/v1Jj9pJ9yX5HaSfcl+RuFGJzzyrwRxQ42uc470z/v1NbEskZnw2znu7zDp6dGTxzTfYmh2kn3Jfk6XpohLLkG/jrSw/wBHl1mNeRUU0zN375NpdlPLctTyc0RaZiP9RAh44a4x06tLtIf7tPyfeg+tlpetp8aDWO/vD6HzstL1tPjQNlpetp8aBYvD6HzstL1tPjQNlpetp8aBYvD0LU+elGy+DU5oJaokanqenNpSsoS1JIx2Gp4oR/CCW7a5v/pPn+PNNMZvltPpj5kAfc5MABX72Qr0vW/AqfMjSkt2Qr0vW/AqfMjSsD1nUmem7BPzzdGKz+HkVgakz03YJ+eboxWfw8iSAAAAAAONzTudv/gzKls/7tMW4TMtpzTudv8A4MypbP8Au0xbhMywOCT/AOx++jOv8aPPFABP/sfvozr/ABo88SRJkBBDPsiv8PCPz/4ihmmZ2RX+HhH5/wDEUM1gd40E+lbAeFSdKC1qy/k6Hw5eZVLoJ9K2A8Kk6UFrVl/J0Phy8ySMzjM17msR4NPzRcm4zNe5rEeDT80QVFZl3R4nwyr04uPchmXdHifDKvTi49YE+9QJcUKGi6rs1elJGNzP4ppoQj5UlO+Fj7XR48FRuA5vzHgVtG2wrFbi1oxjrxlkm1oa7ktsvPHvDeccsLYO+Fj7XR48DvhY+10ePBU/tl5494bzjm2Xnj3hvOOlhbB3wsfa6PHgd8LH2ujx4Kn9svPHvDecc2y88e8N5xywtfjiNhCGvG8oceDzrTTpgyvkLLd1Xr39GtexpxhRoSTwjNNFXJPpJzvNL2scw3mt+d17FcVxHFa8a+I3te5qR+upPGbnLDPmzGa+YMyX+NXP8W8rRqzf3cWPXdTloYxfSfmGjUnpTUcDo1Ne5uPqmhCPjlh+PlUSL7Hpk2tY5Tv813VOHa39Xtbab/rDxR/eCWDjcsYLh+XcCtMGwyhJQtbWnCSSSSXWh4vrckgAAAAAAAA0Mx7nsS4JV6EVR+bq9aGaMThCrPCHdVT/AJR+9FbhmPc9iXBKvQiqLzfupxPhVTpRFvZx/dFf11TjRO6K/rqnGixC2Lyy90V/XVONE7or+uqcaLEFi8svdFf11TjRdn0VV68dImBw2ap/OU/+X/aDqbbwfELrCcTt8Rs5oSXFvPCpTjGGvCEYR14Fi8rhcL82WvwZOjBsK1KWqj0u0qUlOTF7KEsksJYf+LDyQ/u+vCn0v772X6WHWiLKRWt4U+l/fey/Sw6zwp9L++9l+lh1gspFa3hT6X997L9LDrPCn0v772X6WHWCykVreFPpf33sv0sOs8KfS/vvZfpYdYLKRWt4U+l/fey/Sw6zwp9L++9l+lh1gspFa3hT6X997L9LDrPCn0v772X6WHWCykVreFPpf33sv0sOs8KfS/vvZfpYdYLKRWt4U+l/fey/Sw6zwp9L++9l+lh1gspFa3hT6X997L9LDrPCn0v772X6WHWCykVreFPpf33sv0sOs8KfS/vvZfpYdYLKRWt4U+l/fey/Sw6zwp9L++9l+lh1gspFa3hT6X997L9LDrPCn0v772X6WHWCyl5lqmoxhoixiMsYwjsMfIhH4U+l/fey/Sw63FZq1Q+k3M2C18IxbE7Wpa15e1nllt4SxjD+uuDyruiv66pxondFf11TjRYhbLeWXuiv66pxondFf11TjRYgsXll7or+uqcaJ3RX9dU40WILF5e6aiGtVm0/4bCapPNDuWt5Y/hBZIrY1D/0gMN4LW5oLJ0S9wAAAFfvZCvS9b8Cp8yNKTHZC5JoaW7aePkms6et8kZ1ges6kz03YJ+eboxWfw8irjUs3UttpuwGM3kmqzS6/wD+sVo8PJBJAAAAAAHG5p3O3/wZlS2f92mLcJmWyZzryW+VsRqzx1pZaE0VS+d6stbNuJ1ZI68s1xNGCwOGT/7H76M6/wAaPPFABYB2P6EYaMa0ftrR54kiTACCGfZFf4eEfn/xFDNMzsiv8PCPz/4ihmsDvGgn0rYDwqTpQWtWX8nQ+HLzKpdBPpWwHhUnSgtasv5Oh8OXmSRmcZmvc1iPBp+aLk3GZr3NYjwafmiCorMu6PE+GVenFx7kMy7o8T4ZV6cXHrACY2o30VZNznkGriGPYXSuriFeaWE08sI+KEXuvg7aMd4LbiQ6i4rEFnfg7aMd4LbiQ6jwdtGO8FtxIdRcViCzvwdtGO8FtxIdR4O2jHeC24kOouKxBZ3HU7aMYw1u8FvxIdTqGedSfkbF7SrPhclSxuYSR2PY460uv+MIFxXm77oh0qZq0a4zTu8FvqkLSM8I17SMf9FWH4/j5WhpWyDjOj3NNfBMXpRh2sdelVhDxVJftdRBa7oW0l4LpLynRxjDKksleEIQuKEZv9VOb63e1aWpBz7cZN0m21rNXjLY4hNCnVkjHWhGbxa0f2WVUKktajJVkjCMs0IRhGCD7AAAAAAABoZj3PYlwSr0Iqi837qcT4VU6UVumY9z2JcEq9CKovN+6nE+FVOlFYHFAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPcdQ/9IDDeC1uaCydWxqH/AKQGG8Frc0Fk7GQAAABCDsj+Gwo5iy5icIeO5pVJIx/L2vWiMsm1amSambtDt3cWdKWa+wyaFzJHtdeOxy+OeEPxjCEFbU0IyzRlmhGEYR1owj9SwObyFjc+XM4YXjNPW/8AGuZJ5tf7uvDX/bXWz5Qxm2zDlnDsatKks9G8t5K0sZY+LWmhCKnxMnUPaa7SzsZdH+ZLvY4wnjNY1qk3i8f/AA1/lrEiZ4+aVSSrJCenPLPLNDXhGEdeEX0gAAA1MXxKywmwq3t/cU6FClLGaaaebWhCAPN9U/mq2yxorxOrWqdrUrU4ySQhHxxjFV7XnjUrT1IxjGM00Y68XvGq30xz6QMzzYThdSMMIspoywjCPiqTfb/TyvBFgFj2ojwK4wfRFbTXEkZZq80Z4fjCMYq+cl4HcZkzPYYNbSTzzXNaWSPaeWEsY60YrXtG+BSZcyZhuEyf/hoSyx/rrEjsQCCGfZFf4eEfn/xFDNMzsiv8PCPz/wCIoZrA7xoJ9K2A8Kk6UFrVl/J0Phy8yqXQT6VsB4VJ0oLWrL+TofDl5kkZnGZr3NYjwafmi5Nxma9zWI8Gn5ogqKzLujxPhlXpxce5DMu6PE+GVenFx6wJ/wDY/fRfW4TPzpMozdj99F9bhM/OkygAAAAAR8UNeIIi9kQwKjXwHC8Ylllkq0Kse2jCENeaEYa2tGP90IUx+yEZws68MNy1ZXNOrWlnjPcSwjr9rD6v3ghwsDkcs3E9rj9jcU4xhPTrSxhGC2XRveRv8kYVcRjGM01vLrxiqbytbT3eYrC2pwjGapWlhCEFs2jqz7gyVhdtrRhGW3l14R+1JHYAAAAAAAAaGY9z2JcEq9CKovN+6nE+FVOlFbpmPc9iXBKvQiqLzfupxPhVTpRWBxQCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD3HUP/SAw3gtbmgsnVsah/6QGG8Frc0Fk7GQAAABivLeld2tW2ryQnpVZYyTyxh4owirT1Veiq50e54r3VtRm70X9SNSjPreKWaPjjLr/wBddZi6rpOyLgefss3GCY1bSVKdWWMJJ9b/AFSR+2EQVIslvWq29eSvQqTU6sk0JpJ5Y60ZYw+uD0/TloVzRozxqtJcW1S6wmM2vQvJJdeWMv1Qj+LyyPijrRUSZ0LaqrHMsUKOF5npTYhZSQhDZoR154QhzpK5S1S+jPHLWWtXxWWwmmh4pK+tLH91aIWFsFtpZyDcU4T0swWsZY/94dbBiGmPR3YSRnucx2sksPr7eXrVWy3l3LDWluq8sPwqRfNS5uKsNapXqzw+yaeMSwsSz1qq9HuBU5pcPrz4lVmhHtI0Ya8Nf6tfW10TNNWqBzbpE2SzhVmw/DZvLRpTeOaH4xhrfJ42Fgj4468R9SSzTzQlkljNGPkhCCQmpr1OmPZ2xW2xvMVrUw/AaU0J/wDchrTV9bxwhLD7Ad91CeierVuo57xeh2tOWGtaSzS+X8eZNWENaGtBo4FhNjgmFUMMw23koW1CSEkkksNaEIQbyAACGfZFf4eEfn/xFDNMzsiv8PCPz/4ihmsDvGgn0rYDwqTpQWtWX8nQ+HLzKpdBPpWwHhUnSgtasv5Oh8OXmSRmcZmvc1iPBp+aLk3GZr3NYjwafmiCorMu6PE+GVenFx7kMy7o8T4ZV6cXHrAlBqX9P2VNGeS6mD4xa3dS4mrTT69OSMYa0YvXfDK0fewYhyUepAILCfvhlaPvYMQ5KPUeGVo+9gxDko9SAQWE/fDK0fewYhyUeo8MrR97BiHJR6kAgsJ+T6srIHax7WwxCMfq/wBqPU880iasW/vLWtZZXwzYoVZIwhXqR1oyR/prIjBYcjmPG8SzDi9fFcWuZ7i6rTdtNPNHX+Tjh2vR1o/zRn3G6WFZew6rXnnmhCapGH+inD700fsgDvupEyNc5w0o2lfYYzWdhNCrVnjDXhCPi8X7rLaNOWlSkpywhCWWEIQhB5zqftFWGaLcmUcLoRlr4hVhCe7uYw8c8/2f0h5P7PSUAAAAAAAAGhmPc9iXBKvQiqLzfupxPhVTpRW6Zj3PYlwSr0Iqi837qcT4VU6UVgcUAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9x1D/0gMN4LW5oLJ1bGof+kBhvBa3NBZOxkAAAAAAaGO4PhuOYfUsMUtKVzb1Ia00k8uujBpY1I2EYpcVL/KdxCyqTxjNGjH/114pXAKu86aBdImWqk8auD1LqhLGP+7S8f7a+u86vMFxeznmkusMvKMZfL29CaH+Fw1ajSrS9rVpyzy/ZNDXcFi+TMsYtr934NaVtfy9tSh1AqIjCMIxhGEYRh9UX7Tp1Ks3a05Jp5vslhrxWqz6FtGE80ZpsnYVGaMdeMe55PH+zJa6HdG1rVhVt8pYZTnh/ylt5YR5luKusMy1j+JV5aNlg99Vmm8UNahNrfPWesZC1NOkLMdalNdWXe6hPH/2q60Y639orE8LyzgWGSdpZYXbUofhTg5aSWWSWEsssJYQ8kIII96HtTBlTKU1K+xinLid9J49epDXhCKQNtQo21GWjQpy06csNaWWWGtCDIAAAAAjLqz9G2Z8+97ZcAtNm2KbXnj9nlRp8GrSXvbD5w61mACvfRVqf9IeCZ/wnE7zD4S0KFxJPPHXh4oQjD8VglrLGS1pSx8sJIQj8mQAaGYqNS4wK9oUodtUqUJpZYfbGMG+ArbxzU4aSLjGr64p4dCMlW4qTyx14eSM0Yw+tp+DVpL3th84dazABWf4NWkve2Hzh1ng1aS97YfOHWswAVn+DVpL3th84dZ4NWkve2Hzh1rMAFZ/g1aS97YfOHWeDVpL3th84dazABWhDU06S4x1u90PnDrczgWpS0gX9xJLcxoW0kY+OM0P/AOrFgEScgajzC7OvLcZkv43OtGEdjh5OZJbJWTcvZQw+WywPDqNrJCGtGMsvji7AAAAAAAAAAAA0Mx7nsS4JV6EVReb91OJ8KqdKK3TMe57EuCVehFUXm/dTifCqnSisDigFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHuOof+kBhvBa3NBZOrY1D/0gMN4LW5oLJ2MgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQzHuexLglXoRVF5v3U4nwqp0ordMx7nsS4JV6EVReb91OJ8KqdKKwOKAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAe46h/6QGG8Frc0Fk6tjUP8A0gMN4LW5oLJ2MgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQzHuexLglXoRVF5v3U4nwqp0ordMx7nsS4JV6EVReb91OJ8KqdKKwOKAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAe46h/6QGG8Frc0Fk6tjUP/SAw3gtbmgsnYyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANDMe57EuCVehFUXm/dTifCqnSit0zHuexLglXoRVF5v3U4nwqp0orA4oBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7jqH/pAYbwWtzQWTq2NQ/wDSAw3gtbmgsnYyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANDMe57EuCVehFUXm/dTifCqnSit0zHuexLglXoRVF5v3U4nwqp0orA4oBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7jqH/pAYbwWtzQWTq2NQ/9IDDeC1uaCydjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0Mx7nsS4JV6EVReb91OJ8KqdKK3TMe57EuCVehFUhmu3r1Mz4nNJSnmh3VU8cIf9okDhRn7kuvZ6nFO5Lr2epxVGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUGAZ+5Lr2epxTuS69nqcUHtWof+kBhvBa3NBZOrb1EdGrS1QGGbJTmk17Wtra8Nb6oLJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHzVklq05qc8ITSTwjLNCP1wi6tNo4yTNNNNHLthGaaOvGOxQ8cXawHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHU9rfJHu5YclA2t8ke7lhyUHbAHXsHyTlbCMQkv8OwW0trmSEYS1JKcIRhCPldhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/9k=" alt="UIB — Union Internationale de Banques" height="28" style="display:block;"/>
+      </div>
+    </div>
+    <h1 class="headline">
+      Vos clients<br>n'attendent<br>plus <span class="accent">en agence.</span>
+    </h1>
+    <p class="lead">
+      Moins d'abandons, plus de satisfaction, et enfin des données opérationnelles en temps réel.
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── PROBLEM ───────────────────────────────────────────────── -->
+  <div class="section">
+    <span class="overline">Le problème</span>
+    <p class="problem-body">
+      Des clients qui attendent plus de 20 minutes sans visibilité. Des chefs d'agence qui pilotent à l'aveugle. Des files d'attente qui font partir des clients avant même d'être servis.
+    </p>
+    <div class="stats">
+      <div class="stat-row">
+        <div class="stat-num">+20 min</div>
+        <div class="stat-desc">d'attente moyenne en agence — sans visibilité, sans données, sans issue pour le client <span class="stat-source">¹</span></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">66 %</div>
+        <div class="stat-desc">des clients quittent la file sans être servis — du chiffre d'affaires et de la fidélité perdus <span class="stat-source">²</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top: 28px;"></div>
+
+  <!-- ── PARCOURS CLIENT (Kinetic timeline, Blanc-adapted) ──────── -->
+  <div class="section">
+    <span class="overline">Le parcours client</span>
+    <div class="timeline-wrap">
+
+      <div class="timeline-item">
+        <div class="tl-gutter">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-content">
+          <span class="tl-step-num">ÉTAPE 01</span>
+          <div class="tl-title">Inscription au kiosque</div>
+          <div class="tl-desc">Le client choisit son service et entre son numéro de téléphone. Un ticket virtuel est généré instantanément.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-gutter">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-content">
+          <span class="tl-step-num">ÉTAPE 02</span>
+          <div class="tl-title">Le client quitte l'agence</div>
+          <div class="tl-desc">Liberté totale. Courses, café, rendez-vous — il vaque à ses occupations sans perdre sa place.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-gutter">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-content">
+          <span class="tl-step-num">ÉTAPE 03</span>
+          <div class="tl-title">Notification SMS / WhatsApp</div>
+          <div class="tl-desc">BleSaf envoie une alerte automatique lorsque son tour est imminent. Aucune action de sa part requise.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-gutter">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-content">
+          <span class="tl-step-num">ÉTAPE 04</span>
+          <div class="tl-title">Service immédiat</div>
+          <div class="tl-desc">Il revient au bon moment et est servi sans nouvelle attente. Zéro frustration, expérience fluide.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top: 28px;"></div>
+
+  <!-- ── GAINS ──────────────────────────────────────────────────── -->
+  <div class="section">
+    <span class="overline">Ce que votre banque y gagne</span>
+    <div class="gains-list">
+      <div class="gain">
+        <div class="gain-dot"></div>
+        <div>
+          <div class="gain-title">Satisfaction client améliorée</div>
+          <div class="gain-desc">Réduction des abandons et de la frustration en agence, meilleure image de marque.</div>
+        </div>
+      </div>
+      <div class="gain">
+        <div class="gain-dot"></div>
+        <div>
+          <div class="gain-title">Efficacité opérationnelle</div>
+          <div class="gain-desc">Guichetiers plus productifs, files mieux régulées, moins de pics de tension.</div>
+        </div>
+      </div>
+      <div class="gain">
+        <div class="gain-dot"></div>
+        <div>
+          <div class="gain-title">Données en temps réel</div>
+          <div class="gain-desc">Tableaux de bord agence et siège, historiques de performance, analytics.</div>
+        </div>
+      </div>
+      <div class="gain">
+        <div class="gain-dot"></div>
+        <div>
+          <div class="gain-title">Déploiement SaaS immédiat</div>
+          <div class="gain-desc">Aucune infrastructure à installer. Opérationnel en quelques jours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ────────────────────────────────────────────────────── -->
+  <div class="cta-block">
+    <span class="overline" style="color: var(--red);">Notre proposition</span>
+    <div class="cta-title">Pilote sur une agence — sans engagement</div>
+    <div class="cta-desc">
+      Déploiement mesurable, résultats visibles dès la première semaine. Proposition flexible, sans engagement long terme.
+    </div>
+    <a class="cta-btn" href="mailto:contact@blesaf.tn">
+      Demander une démonstration →
+    </a>
+  </div>
+
+  <!-- ── FOOTNOTES ──────────────────────────────────────────────── -->
+  <div class="footnotes">
+    <div class="footnotes-title">Sources</div>
+    <div class="footnote">
+      <div class="fn-num">¹</div>
+      <div class="fn-text">Wavetec / QLESS, <em>Average Wait Times in Banks</em> (2024) — temps d'attente moyen en agence supérieur à 20 min, atteignant 40 min en heure de pointe dans les marchés peu digitalisés.</div>
+    </div>
+    <div class="footnote">
+      <div class="fn-num">²</div>
+      <div class="fn-text">Qminder, <em>Queue Management Statistics</em> (2024) — 66 % des consommateurs ont quitté une file d'attente physique sans être servis en raison d'une attente excessive.</div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <div class="footer">
+    <strong>BleSaf Banking</strong><br>
+    Document confidentiel — Réservé aux partenaires et prospects
+  </div>
+
+</body>
+</html>
